@@ -2,6 +2,9 @@
   "identity": {
     "file_name": "identity.json"
   },
+  "egfr_molecules": {
+    "file_name": "egfr_molecules.json"
+  },
   "alpaca_en_demo": {
     "file_name": "alpaca_en_demo.json"
   },
