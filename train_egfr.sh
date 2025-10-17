@@ -10,8 +10,8 @@ echo "EGFR分子生成模型训练"
 echo "=========================================="
 
 # 检查数据文件
-if [ ! -f "data/egfr_molecules.json" ]; then
-    echo "错误: 数据文件 data/egfr_molecules.json 不存在!"
+if [ ! -f "data/egfr_molecules_train.json" ] || [ ! -f "data/egfr_molecules_val.json" ]; then
+    echo "错误: 训练数据文件不存在!"
     echo "请先运行数据转换脚本:"
     echo "  python scripts/convert_egfr_data.py your_data.csv"
     exit 1
@@ -48,7 +48,8 @@ echo ""
 echo "训练配置:"
 echo "  模型: Qwen3-0.6B-Instruct"
 echo "  方法: LoRA微调 (rank=16, alpha=32)"
-echo "  数据集: egfr_molecules"
+echo "  训练集: egfr_molecules_train"
+echo "  验证集: egfr_molecules_val"
 echo "  Batch size: 8 (per device)"
 echo "  Gradient accumulation: 4 (effective batch=32)"
 echo "  学习率: 5e-5"
@@ -77,4 +78,5 @@ echo "=========================================="
 echo "训练完成!"
 echo "模型保存在: saves/qwen3-0.6b/lora/egfr_sft"
 echo "=========================================="
+
 

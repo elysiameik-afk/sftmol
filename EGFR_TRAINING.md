@@ -6,7 +6,10 @@
 ```bash
 python scripts/convert_egfr_data.py your_egfr_data.csv
 ```
-这会生成 `data/egfr_molecules.json` 训练数据。
+这会自动切分数据（8:1:1）并生成三个文件：
+- `data/egfr_molecules_train.json` (80% 训练集)
+- `data/egfr_molecules_val.json` (10% 验证集)
+- `data/egfr_molecules_test.json` (10% 测试集)
 
 ### 2. 配置wandb（可选）
 ```bash
@@ -32,7 +35,7 @@ bash train_egfr.sh
 - **Batch size**: 8 × 4 = 32 (effective)
 - **学习率**: 5e-5
 - **Epochs**: 5
-- **验证集**: 5%
+- **数据切分**: 8:1:1 (train/val/test)
 
 ## 输出文件
 
@@ -57,4 +60,5 @@ llamafactory-cli chat examples/inference/qwen3_egfr_sft.yaml
 ```
 
 （需要先创建对应的推理配置文件）
+
 

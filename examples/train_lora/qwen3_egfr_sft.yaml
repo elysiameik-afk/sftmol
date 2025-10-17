@@ -12,7 +12,8 @@ lora_dropout: 0.05
 lora_target: all
 
 ### dataset
-dataset: egfr_molecules
+dataset: egfr_molecules_train
+eval_dataset: egfr_molecules_val
 template: qwen3
 cutoff_len: 2048
 overwrite_cache: true
@@ -40,8 +41,8 @@ ddp_timeout: 180000000
 resume_from_checkpoint: null
 
 ### eval
-val_size: 0.05
 per_device_eval_batch_size: 8
 eval_strategy: steps
 eval_steps: 200
+
 

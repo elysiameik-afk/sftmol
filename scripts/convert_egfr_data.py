@@ -10,96 +10,96 @@ from pathlib import Path
 
 
 def classify_potency(ic50_nm):
-    """根据IC50值分类药效强度"""
+    """Classify potency based on IC50 value"""
     if ic50_nm < 0.01:
-        return "高效", "highly potent"
+        return "highly potent"
     elif ic50_nm < 1:
-        return "强效", "potent"
+        return "potent"
     elif ic50_nm < 100:
-        return "中等效力", "moderately potent"
+        return "moderately potent"
     else:
-        return "弱效", "weak"
+        return "weak"
 
 
 def classify_mw(mw):
-    """根据分子量分类"""
+    """Classify molecular weight"""
     if mw < 300:
-        return "小分子量"
+        return "low molecular weight"
     elif mw < 500:
-        return "中等分子量"
+        return "moderate molecular weight"
     else:
-        return "大分子量"
+        return "high molecular weight"
 
 
 def classify_logp(logp):
-    """根据LogP值分类亲脂性"""
+    """Classify lipophilicity based on LogP"""
     if logp < 1:
-        return "亲水性"
+        return "hydrophilic"
     elif logp < 3:
-        return "中等亲脂性"
+        return "moderately lipophilic"
     else:
-        return "高亲脂性"
+        return "highly lipophilic"
 
 
 def classify_qed(qed):
-    """根据QED值分类类药性"""
+    """Classify drug-likeness based on QED"""
     if qed >= 0.7:
-        return "优秀的类药性"
+        return "excellent drug-likeness"
     elif qed >= 0.5:
-        return "良好的类药性"
+        return "good drug-likeness"
     elif qed >= 0.3:
-        return "一般的类药性"
+        return "moderate drug-likeness"
     else:
-        return "较差的类药性"
+        return "poor drug-likeness"
 
 
 def classify_tpsa(tpsa):
-    """根据TPSA值分类"""
+    """Classify polar surface area"""
     if tpsa < 60:
-        return "低极性表面积，易于透膜"
+        return "low polar surface area with high membrane permeability"
     elif tpsa < 140:
-        return "中等极性表面积，口服吸收良好"
+        return "moderate polar surface area with good oral absorption"
     else:
-        return "高极性表面积"
+        return "high polar surface area"
 
 
 def generate_instruction(row):
-    """根据分子属性生成多样化的instruction"""
-    potency_cn, potency_en = classify_potency(row['ic50_nM'])
+    """Generate diverse English instructions based on molecular properties"""
+    potency = classify_potency(row['ic50_nM'])
     mw_desc = classify_mw(row['MW'])
     logp_desc = classify_logp(row['LogP'])
     qed_desc = classify_qed(row['QED'])
     tpsa_desc = classify_tpsa(row['TPSA'])
     
-    # 多样化的instruction模板
+    # Diverse English instruction templates
     templates = [
-        f"设计一个{potency_cn}的EGFR抑制剂用于非小细胞肺癌治疗",
-        f"生成一个{potency_cn}的EGFR靶点小分子药物，要求{mw_desc}",
-        f"请提供一个用于肺癌治疗的EGFR抑制剂，具有{qed_desc}",
-        f"构建一个{potency_cn}的EGFR抑制剂分子，{logp_desc}，{mw_desc}",
-        f"生成一个EGFR靶点药物分子，IC50小于{row['ic50_nM']:.2e} nM，{qed_desc}",
-        f"设计一个{mw_desc}的EGFR抑制剂，{tpsa_desc}",
-        f"提供一个{potency_cn}的非小细胞肺癌治疗药物，{logp_desc}",
-        f"生成一个EGFR抑制剂，pIC50大于{row['pIC50']:.1f}，{qed_desc}",
-        f"构建一个{potency_cn}的EGFR靶点小分子，分子量约{row['MW']:.0f}",
-        f"设计一个用于肺癌的EGFR抑制剂，{potency_cn}，{tpsa_desc}",
-        # 英文模板
-        f"Design a {potency_en} EGFR inhibitor for non-small cell lung cancer treatment",
-        f"Generate a {potency_en} EGFR-targeted small molecule with {qed_desc}",
+        f"Design a {potency} EGFR inhibitor for non-small cell lung cancer treatment",
+        f"Generate a {potency} EGFR-targeted small molecule with {qed_desc}",
         f"Provide an EGFR inhibitor molecule with {logp_desc} and {mw_desc}",
-        f"Create a {potency_en} EGFR inhibitor for lung cancer therapy",
+        f"Create a {potency} EGFR inhibitor for lung cancer therapy",
         f"Build an EGFR-targeted drug molecule with IC50 < {row['ic50_nM']:.2e} nM",
-        # 更详细的中文模板
-        f"生成一个EGFR抑制剂用于肺癌治疗，要求：{potency_cn}（IC50={row['ic50_nM']:.2e} nM），{qed_desc}",
-        f"设计EGFR靶点药物，需满足：{mw_desc}，{logp_desc}，{tpsa_desc}",
-        f"构建肺癌治疗用EGFR抑制剂，药效要求{potency_cn}，分子性质要求{qed_desc}",
+        f"Develop a {mw_desc} EGFR inhibitor with {tpsa_desc}",
+        f"Synthesize a {potency} EGFR antagonist for NSCLC treatment with {qed_desc}",
+        f"Propose an EGFR inhibitor with pIC50 > {row['pIC50']:.1f} and {logp_desc}",
+        f"Generate a {potency} EGFR-targeted molecule with molecular weight around {row['MW']:.0f}",
+        f"Design an EGFR inhibitor for lung cancer with {potency} activity and {tpsa_desc}",
+        f"Create an EGFR-targeted therapeutic with {qed_desc} and {mw_desc}",
+        f"Develop a {logp_desc} EGFR inhibitor with {potency} activity",
+        f"Generate an EGFR antagonist for NSCLC with IC50 value of {row['ic50_nM']:.2e} nM",
+        f"Design a {mw_desc} EGFR inhibitor with {logp_desc} properties",
+        f"Provide a {potency} EGFR-targeted small molecule for lung cancer treatment",
+        f"Synthesize an EGFR inhibitor with {tpsa_desc} and {qed_desc}",
+        f"Build a {potency} EGFR antagonist with molecular weight {row['MW']:.0f} Da",
+        f"Create an EGFR inhibitor with {logp_desc}, {mw_desc}, and {potency} activity",
+        f"Develop an EGFR-targeted drug with {qed_desc} for NSCLC therapy",
+        f"Generate a {potency} EGFR inhibitor with optimal {tpsa_desc}",
     ]
     
     return random.choice(templates)
 
 
-def convert_csv_to_alpaca(csv_path, output_path):
-    """转换CSV数据为Alpaca格式的JSON"""
+def convert_csv_to_alpaca(csv_path, output_dir):
+    """转换CSV数据为Alpaca格式的JSON，并切分为train/val/test"""
     print(f"读取数据文件: {csv_path}")
     df = pd.read_csv(csv_path)
     
@@ -132,36 +132,62 @@ def convert_csv_to_alpaca(csv_path, output_path):
             print(f"处理第 {idx} 行时出错: {e}")
             continue
     
-    # 保存为JSON
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    print(f"\n总共转换: {len(alpaca_data)} 条样本")
     
-    with open(output_path, 'w', encoding='utf-8') as f:
-        json.dump(alpaca_data, f, ensure_ascii=False, indent=2)
+    # 随机打乱数据
+    random.shuffle(alpaca_data)
     
-    print(f"\n转换完成!")
-    print(f"输出文件: {output_path}")
-    print(f"总共转换: {len(alpaca_data)} 条训练样本")
+    # 按8:1:1切分数据集
+    total_size = len(alpaca_data)
+    train_size = int(total_size * 0.8)
+    val_size = int(total_size * 0.1)
+    
+    train_data = alpaca_data[:train_size]
+    val_data = alpaca_data[train_size:train_size + val_size]
+    test_data = alpaca_data[train_size + val_size:]
+    
+    print(f"\n数据集切分:")
+    print(f"  训练集: {len(train_data)} 条 ({len(train_data)/total_size*100:.1f}%)")
+    print(f"  验证集: {len(val_data)} 条 ({len(val_data)/total_size*100:.1f}%)")
+    print(f"  测试集: {len(test_data)} 条 ({len(test_data)/total_size*100:.1f}%)")
+    
+    # 创建输出目录
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
+    # 保存三个数据集
+    datasets = {
+        'train': train_data,
+        'val': val_data,
+        'test': test_data
+    }
+    
+    for split_name, split_data in datasets.items():
+        output_path = output_dir / f"egfr_molecules_{split_name}.json"
+        with open(output_path, 'w', encoding='utf-8') as f:
+            json.dump(split_data, f, ensure_ascii=False, indent=2)
+        print(f"  已保存: {output_path}")
     
     # 显示示例
-    print("\n前3个样本示例:")
-    for i, sample in enumerate(alpaca_data[:3], 1):
+    print("\n训练集前3个样本示例:")
+    for i, sample in enumerate(train_data[:3], 1):
         print(f"\n样本 {i}:")
         print(f"Instruction: {sample['instruction']}")
         print(f"Output: {sample['output'][:100]}...")
 
 
 def main():
-    parser = argparse.ArgumentParser(description='将EGFR CSV数据转换为LLaMA-Factory格式')
+    parser = argparse.ArgumentParser(description='将EGFR CSV数据转换为LLaMA-Factory格式并切分为train/val/test')
     parser.add_argument('csv_file', type=str, help='输入CSV文件路径')
-    parser.add_argument('--output', '-o', type=str, default='data/egfr_molecules.json',
-                        help='输出JSON文件路径 (默认: data/egfr_molecules.json)')
+    parser.add_argument('--output-dir', '-o', type=str, default='data',
+                        help='输出目录 (默认: data)')
     
     args = parser.parse_args()
     
-    convert_csv_to_alpaca(args.csv_file, args.output)
+    convert_csv_to_alpaca(args.csv_file, args.output_dir)
 
 
 if __name__ == '__main__':
     main()
+
 
